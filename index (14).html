@@ -1,22 +1,24 @@
-Smart AR
 <!DOCTYPE html>
 
 <html>
 <head>
 <meta charset="utf-8">
-<title>Smart AR Coil Load</title>
+<title>ASSIEME - AR Viewer</title>
 
 <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 
 <style>
+
+/* ===== BASE ===== */
+
 body{
-margin: 0;
-background: #000;
-display: flex;
-flex-direction: column;
-align-items: center;
-color: white;
-font-family: sans-serif;
+margin:0;
+background:#000;
+display:flex;
+flex-direction:column;
+align-items:center;
+color:white;
+font-family:sans-serif;
 }
 
 model-viewer{
@@ -24,14 +26,16 @@ width:95vw;
 height:75vh;
 }
 
+/* ===== AR BUTTON ===== */
+
 model-viewer::part(default-ar-button){
 width:110px;
 height:110px;
 border-radius:50%;
-background-color: white;
-color: black;
-font-size: 2rem;
+background:white;
 }
+
+/* ===== CONTROLLI ===== */
 
 .controls-section{
 display:flex;
@@ -52,9 +56,11 @@ flex-wrap:wrap;
 gap:15px;
 }
 
+/* ===== BOTTONI STEP ===== */
+
 .animButton{
-width:140px;
-height:120px;
+width:120px;
+height:100px;
 border:none;
 border-radius:14px;
 overflow:hidden;
@@ -68,12 +74,14 @@ justify-content:center;
 .animButton img{
 width:100%;
 height:100%;
-object-fit: cover;
+object-fit:cover;
 }
 
 .animButton.active{
 outline:4px solid white;
 }
+
+/* ===== RESET ===== */
 
 .reset{
 padding:14px 24px;
@@ -83,6 +91,8 @@ background:#444;
 color:white;
 cursor:pointer;
 }
+
+/* ===== TIMELINE ===== */
 
 .timeline-container{
 display:none;
@@ -98,10 +108,12 @@ display:flex;
 
 .timeline-slider{
 width:100%;
+pointer-events:none;
+opacity:0.7;
 }
 
 .timeline-button{
-margin-top:10px;
+margin-left:10px;
 padding:10px 20px;
 background:#666;
 border:none;
@@ -110,7 +122,9 @@ color:white;
 cursor:pointer;
 }
 
-button {
+/* ===== COLORI ===== */
+
+button.color{
 padding:12px 22px;
 border:none;
 border-radius:12px;
@@ -119,18 +133,21 @@ font-size:1rem;
 color:white;
 }
 
-.green { background: green; }
-.blue { background: blue; }
-.yellow { background: yellow; color: grey;}
-.lightgray { background: lightgray; color: black; }
-.darkgray { background: dimgray; }
-.red { background: red; }
-.orange { background: orange; color: white; }
+.green{background:green;}
+.blue{background:blue;}
+.yellow{background:yellow;color:black;}
+.lightgray{background:lightgray;color:black;}
+.darkgray{background:dimgray;}
+.red{background:red;}
+.orange{background:orange;}
+
 </style>
 
 </head>
 
 <body>
+
+<!-- ===== MODELLO ===== -->
 
 <model-viewer
 id="viewer"
@@ -142,9 +159,12 @@ orientation="180deg 180deg 0deg"
 shadow-intensity="0"
 exposure="0.5"> </model-viewer>
 
-<!-- STEP BUTTONS -->
+<!-- ===== STEP BUTTONS ===== -->
 
 <div class="controls-section">
+
+<h3>Steps</h3>
+
 <div class="controls">
 
 <button id="step0" class="animButton" onclick="goToStep(0)"><img src="anim1.png"></button> <button id="step1" class="animButton" onclick="goToStep(1)"><img src="anim2.png"></button> <button id="step2" class="animButton" onclick="goToStep(2)"><img src="anim3.png"></button> <button id="step3" class="animButton" onclick="goToStep(3)"><img src="anim4.png"></button> <button id="step4" class="animButton" onclick="goToStep(4)"><img src="anim5.png"></button>
@@ -154,9 +174,10 @@ exposure="0.5"> </model-viewer>
 <button class="timeline-button" onclick="toggleTimeline()">TIMELINE</button>
 
 </div>
+
 </div>
 
-<!-- SLIDER -->
+<!-- ===== TIMELINE ===== -->
 
 <div id="timelineContainer" class="timeline-container">
 
@@ -170,30 +191,32 @@ value="0">
 
 </div>
 
-<!-- COLORI -->
+<!-- ===== STRUCTURE COLOR ===== -->
 
 <div class="controls-section">
+
 <h3>Structure Color</h3>
+
 <div class="controls">
-<button class="green" onclick="changeColor(0,[0,0.1,0,1])">Verde</button>
-<button class="blue" onclick="changeColor(0,[0,0,0.18,1])">Blu</button>
-<button class="orange" onclick="changeColor(0,[1,0.12,0,1])">Arancio</button>
-<button class="lightgray" onclick="changeColor(0,[0.55,0.55,0.55,1])">Grigio</button>
-<button class="darkgray" onclick="changeColor(0,[0.25,0.25,0.25,1])">Scuro</button>
-<button class="red" onclick="changeColor(0,[0.22,0,0,1])">Rosso</button>
-</div>
+
+<button class="color green" onclick="changeColor(0,[0,0.1,0,1])">Verde</button> <button class="color blue" onclick="changeColor(0,[0,0,0.18,1])">Blu</button> <button class="color orange" onclick="changeColor(0,[1,0.12,0,1])">Arancio</button> <button class="color lightgray" onclick="changeColor(0,[0.55,0.55,0.55,1])">Grigio chiaro</button> <button class="color darkgray" onclick="changeColor(0,[0.25,0.25,0.25,1])">Grigio scuro</button> <button class="color red" onclick="changeColor(0,[0.22,0,0,1])">Rosso</button>
+
 </div>
 
-<div class="controls-section">
-<h3>Mobile Parts Color</h3>
-<div class="controls">
-<button class="green" onclick="changeColor(2,[0,0.1,0,1])">Verde</button>
-<button class="blue" onclick="changeColor(2,[0,0,1,1])">Blu</button>
-<button class="yellow" onclick="changeColor(2,[1,1,0,1])">Giallo</button>
-<button class="lightgray" onclick="changeColor(2,[0.55,0.55,0.55,1])">Grigio</button>
-<button class="darkgray" onclick="changeColor(2,[0.33,0.33,0.33,1])">Scuro</button>
-<button class="red" onclick="changeColor(2,[1,0,0,1])">Rosso</button>
 </div>
+
+<!-- ===== MOBILE PARTS COLOR ===== -->
+
+<div class="controls-section">
+
+<h3>Mobile Parts Color</h3>
+
+<div class="controls">
+
+<button class="color green" onclick="changeColor(2,[0,0.1,0,1])">Verde</button> <button class="color blue" onclick="changeColor(2,[0,0,1,1])">Blu</button> <button class="color yellow" onclick="changeColor(2,[1,1,0,1])">Giallo</button> <button class="color lightgray" onclick="changeColor(2,[0.55,0.55,0.55,1])">Grigio chiaro</button> <button class="color darkgray" onclick="changeColor(2,[0.33,0.33,0.33,1])">Grigio scuro</button> <button class="color red" onclick="changeColor(2,[1,0,0,1])">Rosso</button>
+
+</div>
+
 </div>
 
 <script>
@@ -207,21 +230,30 @@ let animations=[]
 /* STEP TIMES */
 let stepTimes=[4,13,23,31,35.4]
 
+/* LOAD */
+
 modelViewer.addEventListener("load",()=>{
+
 animations=modelViewer.availableAnimations
+
+if(animations.length){
+modelViewer.animationName=animations[0]
+modelViewer.play()
+}
+
 slider.max=modelViewer.duration
+
 })
+
+/* STEP SEQUENZIALE (FIX) */
 
 function goToStep(step){
 
 if(!animations.length) return
 
-const anim=animations[0]
-
-modelViewer.animationName=anim
-modelViewer.play()
-
 const targetTime=stepTimes[step]
+
+modelViewer.play()
 
 const interval=setInterval(()=>{
 
@@ -233,6 +265,7 @@ clearInterval(interval)
 },16)
 
 updateButtons(step)
+
 }
 
 /* HIGHLIGHT */
@@ -244,70 +277,35 @@ const b=document.getElementById("step"+i)
 if(b) b.classList.remove("active")
 }
 
+if(activeStep!==null){
 const active=document.getElementById("step"+activeStep)
 if(active) active.classList.add("active")
+}
+
 }
 
 /* RESET */
 
 function resetAll(){
 
-if(!animations.length) return
-
-const anim=animations[0]
-
-modelViewer.animationName=anim
 modelViewer.currentTime=0
 modelViewer.pause()
 
 slider.value=0
-updateButtons(0)
+
+updateButtons(null)
+
 }
 
-/* TOGGLE */
+/* TIMELINE */
 
 function toggleTimeline(){
 timelineContainer.classList.toggle("active")
 }
 
-/* SLIDER CONTROL */
-
-slider.addEventListener("input",()=>{
-
-if(!animations.length) return
-
-const anim=animations[0]
-
-modelViewer.animationName=anim
-modelViewer.currentTime=parseFloat(slider.value)
-
-/* highlight automatico */
-
-let closest=0
-let min=Infinity
-
-for(let i=0;i<stepTimes.length;i++){
-let diff=Math.abs(stepTimes[i]-modelViewer.currentTime)
-if(diff<min){
-min=diff
-closest=i
-}
-}
-
-updateButtons(closest)
-
-})
-
-/* 🔥 FIX DEFINITIVO: SYNC CONTINUO */
-
 function updateSlider(){
-
-if(document.activeElement!==slider){
 slider.value=modelViewer.currentTime || 0
-}
-
 requestAnimationFrame(updateSlider)
-
 }
 
 updateSlider()
@@ -328,4 +326,5 @@ material.pbrMetallicRoughness.setBaseColorFactor(rgba)
 
 </body>
 </html>
+
 
